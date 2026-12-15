@@ -263,14 +263,14 @@ footer{text-align:center;padding:30px;font-size:12px;color:var(--muted)}
   <aside class="rail" id="rail">
     <p class="rail-title">Où j'en suis</p>
     <div class="rail-step">
-      <a href="#decision"><span class="dot">?</span> Qualification</a>
+      <a href="#decision"><span class="dot">1</span> Qualification</a>
       <ul class="rail-sub">
         <li><a href="#decision">Un PO nécessaire&nbsp;?</a></li>
         <li><a href="#decisionMY">Vente multi-year&nbsp;?</a></li>
       </ul>
     </div>
     <div class="rail-step">
-      <a href="#etape1"><span class="dot">1</span> Signer le devis</a>
+      <a href="#etape1"><span class="dot">2</span> Signer le devis</a>
       <ul class="rail-sub">
         <li><a href="#t-deal">Fiche HubSpot <span class="e-deal">Deal</span></a></li>
         <li><a href="#t-company">Fiche HubSpot <span class="e-comp">Company</span></a></li>
@@ -281,7 +281,7 @@ footer{text-align:center;padding:30px;font-size:12px;color:var(--muted)}
       </ul>
     </div>
     <div class="rail-step">
-      <a href="#etape2"><span class="dot">2</span> Facturer &amp; passer le relais</a>
+      <a href="#etape2"><span class="dot">3</span> Facturer &amp; passer le relais</a>
       <ul class="rail-sub">
         <li><a href="#t-won">Passer en « Won »</a></li>
         <li><a href="#t-note">Note de passation PSM</a></li>
@@ -294,9 +294,8 @@ footer{text-align:center;padding:30px;font-size:12px;color:var(--muted)}
     </div>
     <div class="rail-flag">
       Mode actif :
-      <span id="railModeYes" class="chip chip-yes">PO requis</span>
-      <span id="railModeNo" class="chip chip-no" style="display:none">Sans PO</span>
-      <br><b id="railModeTxt">Le parcours inclut l'étape « Obtenir le PO ».</b>
+      <br><span id="railModeYes" class="chip chip-yes">avec PO</span><span id="railModeNo" class="chip chip-no" style="display:none">sans PO</span>
+      <br><span id="railMyYes" class="chip chip-yes" style="display:none">multi-year</span><span id="railMyNo" class="chip chip-no">12 mois</span>
     </div>
   </aside>
 
@@ -783,9 +782,6 @@ Bien à toi,
     document.getElementById('poFieldVal').textContent=mode==='yes'?'YES':'NO';
     document.getElementById('railModeYes').style.display=mode==='yes'?'inline-block':'none';
     document.getElementById('railModeNo').style.display=mode==='no'?'inline-block':'none';
-    document.getElementById('railModeTxt').textContent=mode==='yes'
-      ?"Le parcours inclut l'étape « Obtenir le PO »."
-      :"Étape « Obtenir le PO » masquée : la quote signée suffit.";
     updateProgress();
   }
   btnYes.addEventListener('click',function(){setMode('yes');persist();});
@@ -800,6 +796,9 @@ Bien à toi,
     myYes.classList.toggle('on',mode==='yes');
     myNo.classList.toggle('on',mode==='no');
     var mf=document.getElementById('myFieldVal'); if(mf){mf.textContent=mode==='yes'?'Yes':'No';}
+    var ry=document.getElementById('railMyYes'), rn=document.getElementById('railMyNo');
+    if(ry){ry.style.display=mode==='yes'?'inline-block':'none';}
+    if(rn){rn.style.display=mode==='no'?'inline-block':'none';}
     updateProgress();
   }
   myYes.addEventListener('click',function(){setMy('yes');persistMy();});
