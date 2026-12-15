@@ -390,11 +390,11 @@ footer{text-align:center;padding:30px;font-size:12px;color:var(--muted)}
             <div class="field"><span class="hsf">ARR INVOICED</span><span class="h">montant annuel récurrent</span><span class="ex"><span class="lab">ex.</span><span class="hsx">7&nbsp;176 €</span></span></div>
             <div class="field"><span class="hsf">SERVICE AMOUNT</span><span class="h">si PSM ou reprise de données vendus</span><span class="ex"><span class="lab">ex.</span><span class="hsx">890 €</span></span></div>
             <div class="field"><span class="hsf">CHOSEN PRODUCTS</span><span class="ex"><span class="lab">ex.</span><span class="hsx">STARTER subs</span><span class="hsx">PSM&nbsp;-&nbsp;3h</span></span></div>
-            <div class="field"><span class="hsf">SUBSCRIPTION START DATE</span><span class="ex"><span class="lab">ex.</span><span class="hsx">15 juin 2026</span></span></div>
-            <div class="field"><span class="hsf">SUBSCRIPTION END DATE</span><span class="ex"><span class="lab">ex.</span><span class="hsx">14 juin 2027</span></span></div>
-            <div class="field"><span class="hsf">ENGAGEMENT END DATE</span><span class="h">par défaut : identique à la subscription end date</span><span class="ex"><span class="lab">ex.</span><span class="hsx">14 juin 2027</span></span></div>
+            <div class="field"><span class="hsf">SUBSCRIPTION START DATE</span><span class="ex"><span class="lab">ex.</span><span class="hsx" id="exSubStart">15 juin 2026</span></span></div>
+            <div class="field"><span class="hsf">SUBSCRIPTION END DATE</span><span class="ex"><span class="lab">ex.</span><span class="hsx" id="exSubEnd">14 juin 2027</span></span></div>
+            <div class="field"><span class="hsf">ENGAGEMENT END DATE</span><span class="h">par défaut : identique à la subscription end date</span><span class="ex"><span class="lab">ex.</span><span class="hsx" id="exEngEnd">14 juin 2027</span></span></div>
             <div class="field"><span class="hsf">PAYMENT FREQUENCY</span><span class="h">fréquence de facturation</span><span class="ex"><span class="lab">ex.</span><span class="hsx">Annually</span></span></div>
-            <div class="field"><span class="hsf">NEXT BILLING DATE</span><span class="h">date anniversaire · par défaut : 1 mois avant la fin d'abonnement</span><span class="ex"><span class="lab">ex.</span><span class="hsx">14 mai 2027</span></span></div>
+            <div class="field"><span class="hsf">NEXT BILLING DATE</span><span class="h">date anniversaire · par défaut : 1 mois avant la fin d'abonnement</span><span class="ex"><span class="lab">ex.</span><span class="hsx" id="exNextBill">14 mai 2027</span></span></div>
             <div class="field"><span class="hsf">A multi-year commitment?</span><span class="h">à renseigner dans tous les cas (Yes si engagement pluriannuel, sinon No)</span><span class="ex"><span class="lab">valeur</span><span class="hsv" id="myFieldVal">No</span></span></div>
           </div>
           <div class="note warn my-block">
@@ -772,6 +772,19 @@ Bien à toi,
     });
   });
 
+  /* DATES D'EXEMPLE (annee reelle + mode) */
+  function computeDates(){
+    var en=document.body.classList.contains('lang-en');
+    var multi=document.body.classList.contains('my-yes');
+    var M=en?{5:'May',6:'June'}:{5:'mai',6:'juin'};
+    var y=new Date().getFullYear(), endY=y+(multi?2:1);
+    function set(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
+    set('exSubStart','15 '+M[6]+' '+y);
+    set('exSubEnd','14 '+M[6]+' '+endY);
+    set('exEngEnd','14 '+M[6]+' '+endY);
+    set('exNextBill','14 '+M[5]+' '+endY);
+  }
+
   /* DECISION */
   var btnYes=document.getElementById('btnYes'), btnNo=document.getElementById('btnNo');
   function setMode(mode){
@@ -799,6 +812,7 @@ Bien à toi,
     var ry=document.getElementById('railMyYes'), rn=document.getElementById('railMyNo');
     if(ry){ry.style.display=mode==='yes'?'inline-block':'none';}
     if(rn){rn.style.display=mode==='no'?'inline-block':'none';}
+    computeDates();
     updateProgress();
   }
   myYes.addEventListener('click',function(){setMy('yes');persistMy();});
@@ -849,6 +863,7 @@ Bien à toi,
       setMy(my==='yes'?'yes':'no');
     }catch(e){ setMode('yes'); setMy('no'); }
   })();
+  computeDates();
   updateProgress();
 })();
 </script>
